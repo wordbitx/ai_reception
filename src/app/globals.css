@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-body font-body antialiased;
+}
+
+::selection {
+  background: #ffc300;
+  color: #190041;
+}
+
+/* Thin, quiet scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #f3edff;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbbcf0;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #632dba;
+}
+
+/* Live-dot pulse (hero floating call card + live-call panel) — restrained, one element only */
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Animated waveform bars — live site's hero2-bar: 1.2s ease-in-out infinite,
+   staggered with negative delays so bars are mid-motion on load. */
+@keyframes wave-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.animate-wave-bar {
+  animation: wave-bar 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Hide scrollbars on horizontal carousels (arrows + progress bar drive it) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
